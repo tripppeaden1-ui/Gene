@@ -1,0 +1,82 @@
+
+                        /**
+ * Class representing a Fortnite account generator.
+ */
+class FortniteAccountGenerator {
+    /**
+     * Generates a random Fortnite account.
+     *
+     * @returns {Object} Randomly generated Fortnite account containing username, password, and email.
+     */
+    generateAccount() {
+        // Generate a random username
+        const username = this.generateUsername();
+
+        // Generate a random password
+        const password = this.generatePassword();
+
+        // Generate a random email
+        const email = this.generateEmail();
+
+        // Combine the generated username, password, and email to form the Fortnite account
+        const account = {
+            username: username,
+            password: password,
+            email: email
+        };
+
+        return account;
+    }
+
+    /**
+     * Generates a random username.
+     *
+     * @returns {string} Randomly generated username.
+     */
+    generateUsername() {
+        const characters = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        let username = '';
+        const length = Math.floor(Math.random() * 8) + 5; // Username length between 5 and 12
+
+        for (let i = 0; i < length; i++) {
+            username += characters.charAt(Math.floor(Math.random() * characters.length));
+        }
+
+        return username;
+    }
+
+    /**
+     * Generates a random password.
+     *
+     * @returns {string} Randomly generated password.
+     */
+    generatePassword() {
+        const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
+        let password = '';
+        const length = Math.floor(Math.random() * 8) + 8; // Password length between 8 and 15
+
+        for (let i = 0; i < length; i++) {
+            password += characters.charAt(Math.floor(Math.random() * characters.length));
+        }
+
+        return password;
+    }
+
+    /**
+     * Generates a random email.
+     *
+     * @returns {string} Randomly generated email.
+     */
+    generateEmail() {
+        const username = this.generateUsername();
+        const domains = ['example.com', 'fortnite.com', 'gmail.com', 'yahoo.com'];
+        const domain = domains[Math.floor(Math.random() * domains.length)];
+        return `${username}@${domain}`;
+    }
+}
+
+// Example usage:
+const accountGenerator = new FortniteAccountGenerator();
+const newAccount = accountGenerator.generateAccount();
+console.log(newAccount);
+                    
